@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, redirect
 import uuid
+import os
 
 app = Flask(__name__)
 
@@ -11,13 +12,12 @@ def home():
 
 @app.route('/crear', methods=['POST'])
 def crear():
-    envio = {
+    envios.append({
         "tracking": str(uuid.uuid4())[:8],
         "cliente": request.form['cliente'],
         "destino": request.form['destino'],
         "estado": "RECIBIDO 📦"
-    }
-    envios.append(envio)
+    })
     return redirect('/')
 
 @app.route('/tracking', methods=['POST'])
@@ -30,8 +30,6 @@ def tracking():
             resultado = e
 
     return render_template('index.html', envios=envios, resultado=resultado)
-
-iimport os
 
 if __name__ == '__main__':
     port = int(os.environ.get("PORT", 5000))
