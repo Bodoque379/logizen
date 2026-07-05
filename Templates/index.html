@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LogiZEN</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>LOGIZEN - SISTEMA DE ENVÍOS</h1>
+
+<div class="card">
+    <h3>Panel de control LogiZEN</h3>
+    <p>Gestión de envíos en tiempo real</p>
+</div>
+
+<div class="card">
+    <h3>Buscar envío (Tracking)</h3>
+
+    <form method="POST" action="/tracking">
+        <input name="tracking" placeholder="Código de tracking">
+        <button>Buscar</button>
+    </form>
+</div>
+
+{% if resultado %}
+<div class="card">
+    <h3>Resultado</h3>
+    <b>Tracking:</b> {{resultado.tracking}} <br>
+    <b>Cliente:</b> {{resultado.cliente}} <br>
+    <b>Destino:</b> {{resultado.destino}} <br>
+    <b>Estado:</b> {{resultado.estado}}
+</div>
+{% endif %}
+
+<div class="card">
+    <h3>Crear envío</h3>
+
+    <form method="POST" action="/crear">
+        <input name="cliente" placeholder="Cliente">
+        <input name="destino" placeholder="Destino">
+        <button>Crear envío</button>
+    </form>
+</div>
+
+<h2>Envios</h2>
+
+{% for e in envios %}
+<div class="card">
+    <b>Tracking:</b> {{e.tracking}} <br>
+    <b>Cliente:</b> {{e.cliente}} <br>
+    <b>Destino:</b> {{e.destino}} <br>
+    <b>Estado:</b> <span style="color:#38bdf8;">{{e.estado}}</span>
+</div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>
